@@ -566,3 +566,76 @@ void TestOpenSSHKey::testParseED25519SecurityKey()
     QCOMPARE(key.fingerprint(), QString("SHA256:PGtS5WvbnYmNqFIeRbzO6cVP9GLh8eEzENgkHp02XIA"));
     QCOMPARE(keyString, key.privateKey());
 }
+
+void TestOpenSSHKey::testParseMLDSA44Ed25519()
+{
+    const QString keyString = QString("-----BEGIN OPENSSH PRIVATE KEY-----\n"
+                                      "b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAFWwAAABNzc2gtbW\n"
+                                      "xkc2E0NC1lZDI1NTE5AAAFQKPmlnmSzB9+6bx71k8IG2MYBh7aVWPUqHqiQbAz3acDrdGL\n"
+                                      "hY/tgh8g7xjxHVoUoJzz0IAGfV3KdMp1Go43DRCYfWpqB7gLaXQYb+bEZmxZKaVwR0uv+b\n"
+                                      "D5hr2oTk3l91A78pQigF0d+CN0h8ITLDepaJJukMUgCH9jPYX87nD9YyOnmOmJ6cMQH3+9\n"
+                                      "WbI6MgaHISh2cYDUH7PwacE3DwSosJOgU6LxS3rr9uhj/JuonA0rzSRSipXDzruRj1G+JX\n"
+                                      "BTqzuqGu1YNQKKRXnnoh//dy1UuTqeyPL4qDCRHdzNnmHNMfhz7Q+LAJdPZ9vQLrYYZtFP\n"
+                                      "fvi4u962nDLmvEfPybA6zv0YsoCeunecdH9VRopL2GUpIAhZ4oVPirzVk3Rsi/PiswHv3B\n"
+                                      "a1d2WN38sUxlhK0bpfwkZ1YxeI0zBD/Oxwpdc0WV6Qx+77yzK66tfr+eJe9SbA/LbjJV0O\n"
+                                      "9Rw4qxsI/bcjFdxrbnT7eNdFKC4GEuJ0ZPnbapUGYTXI+MD0YuKjM7Y06pMcl7rblYkdsK\n"
+                                      "av/5FG/75Vhjx5l8G3Y+V/QCK6QQWK1FERtoxkHqdfaYlJXR8GkzA3XuKbvl+8g6EEeyiu\n"
+                                      "p//vYPCaM/WcaKfRuGYDkGnrVOJQQf7eXF6hAWsch74dHsIOkTsm8cF/vEHxwS8GRvt1p/\n"
+                                      "EyzFb+GR+oG0EDWKNE/k/QjDPeZa48AylmMw2QO05+qaEJO2kW+OtZB1KfWe9eL/tyIYiK\n"
+                                      "RDg98yR5J6hCJnbt9RM+w0jDb1NrH252R28VqGZoZhrwlUDafbw45VcOMPt2ika1HTIMbO\n"
+                                      "OEqifQy7xSXTm9nnpEJvntFJd/Zp03So5EJKlwwZ10telaV8ChBPjGZgxWwEK2mFJIMEir\n"
+                                      "OHMP8q1QGdCiC9QjCwkELXlhMLv5DLW8PHuBI6dNaQFcjU2CrI2aKtWnIgwwvVpvhoRtDL\n"
+                                      "2/13dvLHToQs6Ir+XFXye0UC7KG6Pi0J/KHkufjZBIsH9eEJ2HNLky51+MjxPzEmxyYK/j\n"
+                                      "nWf9Jtg2Rn8pRPVtb2vluwn0E2GB+xVU4yW80gfHlu+yGP5nMzscBGnLrcYN0O5gHbgKzd\n"
+                                      "9jW/XOgxc7Vu3gLiTESUdvWwbcYtQv70E36zwZq9o/YmlgFLPPet+jTo7yJgUgU0h9C5Vn\n"
+                                      "ui5WkWcSpAvGwZbZNnFnHkRU4sItTVA5oATYgInaWhAVj2cVkucRWAQbhfOVp0/1ttjgni\n"
+                                      "5ccXPR6dx7S6rV5xAKbep8WhbXD49Rd6kM8pU8H2tzTF4RbgsV4RXS1Q4JmAOfk+k9fGo6\n"
+                                      "yKM7D0kOskBAJn46Hq9jYaHAo1YzQVJD33MC9upMYL/2xKH1I82ZX/03+nLGAafa5nHrc+\n"
+                                      "By9xw94RhemxCUcq7FrVx7UEubZ6i8aTVjZsnwQVYhkUh6K4U2QbFkRge7D33UVhdgtyI0\n"
+                                      "ok2bo6jAGXkIpU7OCPKhLuoZmSua8re+iJNz0PraIVUdQVPsDcHue8gXtDHJGFELAAXSK5\n"
+                                      "RuLy/F4S9geYKVn7dftKtwV6ItLx3k/bE0qWtm6/mP2sdz0bUTjcwiI6nf5glHJJ4dYGOQ\n"
+                                      "mpE3v0//phTVUXY98ZaPJxl4Csrkd7/Lz60mLMaFrlL34Zk2FtSqqJDzZnivyZDDEWUi55\n"
+                                      "TiOEg8GphHlWAJttp208VOvB5Dx/iiZiSHQN1hzjkPzb6kUioNpmHa03/zPvwhBNWMsKoV\n"
+                                      "RV6F6RG/nHcA7OG/NyITpxYbMdE4IazxnNypyOKjDIg0K/byrkAFnGsnmiMtge3hYQAABd\n"
+                                      "gsrKWvLKylrwAAABNzc2gtbWxkc2E0NC1lZDI1NTE5AAAFQKPmlnmSzB9+6bx71k8IG2MY\n"
+                                      "Bh7aVWPUqHqiQbAz3acDrdGLhY/tgh8g7xjxHVoUoJzz0IAGfV3KdMp1Go43DRCYfWpqB7\n"
+                                      "gLaXQYb+bEZmxZKaVwR0uv+bD5hr2oTk3l91A78pQigF0d+CN0h8ITLDepaJJukMUgCH9j\n"
+                                      "PYX87nD9YyOnmOmJ6cMQH3+9WbI6MgaHISh2cYDUH7PwacE3DwSosJOgU6LxS3rr9uhj/J\n"
+                                      "uonA0rzSRSipXDzruRj1G+JXBTqzuqGu1YNQKKRXnnoh//dy1UuTqeyPL4qDCRHdzNnmHN\n"
+                                      "Mfhz7Q+LAJdPZ9vQLrYYZtFPfvi4u962nDLmvEfPybA6zv0YsoCeunecdH9VRopL2GUpIA\n"
+                                      "hZ4oVPirzVk3Rsi/PiswHv3Ba1d2WN38sUxlhK0bpfwkZ1YxeI0zBD/Oxwpdc0WV6Qx+77\n"
+                                      "yzK66tfr+eJe9SbA/LbjJV0O9Rw4qxsI/bcjFdxrbnT7eNdFKC4GEuJ0ZPnbapUGYTXI+M\n"
+                                      "D0YuKjM7Y06pMcl7rblYkdsKav/5FG/75Vhjx5l8G3Y+V/QCK6QQWK1FERtoxkHqdfaYlJ\n"
+                                      "XR8GkzA3XuKbvl+8g6EEeyiup//vYPCaM/WcaKfRuGYDkGnrVOJQQf7eXF6hAWsch74dHs\n"
+                                      "IOkTsm8cF/vEHxwS8GRvt1p/EyzFb+GR+oG0EDWKNE/k/QjDPeZa48AylmMw2QO05+qaEJ\n"
+                                      "O2kW+OtZB1KfWe9eL/tyIYiKRDg98yR5J6hCJnbt9RM+w0jDb1NrH252R28VqGZoZhrwlU\n"
+                                      "Dafbw45VcOMPt2ika1HTIMbOOEqifQy7xSXTm9nnpEJvntFJd/Zp03So5EJKlwwZ10tela\n"
+                                      "V8ChBPjGZgxWwEK2mFJIMEirOHMP8q1QGdCiC9QjCwkELXlhMLv5DLW8PHuBI6dNaQFcjU\n"
+                                      "2CrI2aKtWnIgwwvVpvhoRtDL2/13dvLHToQs6Ir+XFXye0UC7KG6Pi0J/KHkufjZBIsH9e\n"
+                                      "EJ2HNLky51+MjxPzEmxyYK/jnWf9Jtg2Rn8pRPVtb2vluwn0E2GB+xVU4yW80gfHlu+yGP\n"
+                                      "5nMzscBGnLrcYN0O5gHbgKzd9jW/XOgxc7Vu3gLiTESUdvWwbcYtQv70E36zwZq9o/Ymlg\n"
+                                      "FLPPet+jTo7yJgUgU0h9C5Vnui5WkWcSpAvGwZbZNnFnHkRU4sItTVA5oATYgInaWhAVj2\n"
+                                      "cVkucRWAQbhfOVp0/1ttjgni5ccXPR6dx7S6rV5xAKbep8WhbXD49Rd6kM8pU8H2tzTF4R\n"
+                                      "bgsV4RXS1Q4JmAOfk+k9fGo6yKM7D0kOskBAJn46Hq9jYaHAo1YzQVJD33MC9upMYL/2xK\n"
+                                      "H1I82ZX/03+nLGAafa5nHrc+By9xw94RhemxCUcq7FrVx7UEubZ6i8aTVjZsnwQVYhkUh6\n"
+                                      "K4U2QbFkRge7D33UVhdgtyI0ok2bo6jAGXkIpU7OCPKhLuoZmSua8re+iJNz0PraIVUdQV\n"
+                                      "PsDcHue8gXtDHJGFELAAXSK5RuLy/F4S9geYKVn7dftKtwV6ItLx3k/bE0qWtm6/mP2sdz\n"
+                                      "0bUTjcwiI6nf5glHJJ4dYGOQmpE3v0//phTVUXY98ZaPJxl4Csrkd7/Lz60mLMaFrlL34Z\n"
+                                      "k2FtSqqJDzZnivyZDDEWUi55TiOEg8GphHlWAJttp208VOvB5Dx/iiZiSHQN1hzjkPzb6k\n"
+                                      "UioNpmHa03/zPvwhBNWMsKoVRV6F6RG/nHcA7OG/NyITpxYbMdE4IazxnNypyOKjDIg0K/\n"
+                                      "byrkAFnGsnmiMtge3hYQAAAEDtHYlnkB7YsdcQhitfi5iRFs4SgdflcebWIAH4+alSsNQ4\n"
+                                      "tHLmHsODUaVZgZWM1IjiJQBue00M2K8AtpKzKFH9AAAAKW9wZW5zc2hrZXktdGVzdC1tbG\n"
+                                      "RzYTQ0LWVkMjU1MTlAa2VlcGFzc3hjAQIDBA==\n"
+                                      "-----END OPENSSH PRIVATE KEY-----\n");
+
+    const QByteArray keyData = keyString.toLatin1();
+
+    OpenSSHKey key;
+    QVERIFY(key.parsePKCS1PEM(keyData));
+    QVERIFY(!key.encrypted());
+    QCOMPARE(key.cipherName(), QString("none"));
+    QCOMPARE(key.type(), QString("ssh-mldsa44-ed25519"));
+    QCOMPARE(key.comment(), QString("opensshkey-test-mldsa44-ed25519@keepassxc"));
+    QCOMPARE(key.fingerprint(), QString("SHA256:PJ/jt5ry6HZBYNAcYvrgDv8o+MsIXsJtn7wNSA+W7t8"));
+    QCOMPARE(keyString, key.privateKey());
+}
